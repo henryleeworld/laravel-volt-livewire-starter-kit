@@ -4,6 +4,7 @@ use App\Concerns\ProfileValidationRules;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Volt\Component;
 
@@ -28,6 +29,10 @@ new class extends Component {
     public function updateProfileInformation(): void
     {
         $user = Auth::user();
+
+        if (config('fortify.lowercase_usernames')) {
+            $this->email = Str::lower($this->email);
+        }
 
         $validated = $this->validate($this->profileRules($user->id));
 
